@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Malu Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #00BFA6 50%, #FF4081 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+        .logo-text {
+            font-family: 'Baloo 2', cursive;
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+        .logo-text .droga {
+            color: #00BFA6;
+        }
+        .logo-text .malu {
+            color: #FF4081;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+            text-align: left;
+        }
+        input[type="text"], 
+        input[type="tel"], 
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #00BFA6;
+            outline: none;
+        }
+        button {
+            background-color: #25D366; /* Cor do WhatsApp */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+        button:hover {
+            background-color: #1EBE57;
+        }
+        .aviso {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-text">
+        <span class="droga">Droga</span>
+        <span class="malu">Malu</span>
+    </div>
+    <h2>Cadastro Malu Club</h2>
+    
+    <form id="cadastroForm" onsubmit="return enviarParaWhatsapp()">
+        
+        <label for="nome">Nome Completo:</label>
+        <input type="text" id="nome" required>
+        
+        <label for="telefone">Telefone (WhatsApp):</label>
+        <input type="tel" id="telefone" required>
+        
+        <label for="idade">Idade:</label>
+        <input type="number" id="idade" min="16" max="100" required>
+        
+        <label for="endereco">Endereço:</label>
+        <input type="text" id="endereco" required>
+        
+        <button type="submit">Concluir Cadastro e Enviar para WhatsApp</button>
+    </form>
+    
+    <p class="aviso">Você será redirecionado para o WhatsApp com os dados preenchidos para finalizar o envio.</p>
+</div>
+
+<script>
+function enviarParaWhatsapp() {
+    var nome = document.getElementById('nome').value;
+    var telefone = document.getElementById('telefone').value;
+    var idade = document.getElementById('idade').value;
+    var endereco = document.getElementById('endereco').value;
+    
+    var seuNumero = "5511993928826"; // número de destino
+
+    var mensagem = "*NOVO CADASTRO - MALU CLUB*%0A%0A";
+    mensagem += "*Nome:* " + encodeURIComponent(nome) + "%0A";
+    mensagem += "*Telefone:* " + encodeURIComponent(telefone) + "%0A";
+    mensagem += "*Idade:* " + encodeURIComponent(idade) + "%0A";
+    mensagem += "*Endereço:* " + encodeURIComponent(endereco) + "%0A";
+    mensagem += "---%0A_Bem-vindo(a) ao Malu Club!_";
+
+    var url = "https://wa.me/" + seuNumero + "?text=" + mensagem;
+    window.open(url, '_blank').focus();
+    return false;
+}
+</script>
+
+</body>
+</html>
